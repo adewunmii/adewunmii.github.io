@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ganiyat Bakare | Data Science Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F4F0;
+      --surface: #EDECEA;
+      --ink: #1C1C1A;
+      --ink-muted: #6B6A66;
+      --ink-faint: #A8A7A3;
+      --accent: #1A6B50;
+      --accent-light: #E3EFE9;
+      --border: rgba(28,28,26,0.10);
+      --border-med: rgba(28,28,26,0.18);
+      --font-serif: 'DM Serif Display', Georgia, serif;
+      --font-mono: 'DM Mono', 'Courier New', monospace;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(245,244,240,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 13px; font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 13px; font-weight: 400;
+      color: var(--ink-muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 5rem 0; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 56px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px; font-weight: 400;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+      opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block; width: 28px; height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      opacity: 0; animation: fadeUp 0.7s 0.25s forwards;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      margin-top: 1.75rem;
+      font-size: 17px; font-weight: 300;
+      color: var(--ink-muted);
+      max-width: 520px;
+      line-height: 1.65;
+      opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s 0.55s forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 14px; font-weight: 500;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .btn-primary:hover { background: #145840; border-color: #145840; }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--border-med); }
+    .btn-secondary:hover { background: var(--surface); }
+
+    .hero-stats {
+      margin-top: 4rem;
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      opacity: 0; animation: fadeUp 0.7s 0.7s forwards;
+    }
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 22px; font-weight: 500;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 12px; font-weight: 400;
+      color: var(--ink-faint);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .section-line { flex: 1; height: 1px; background: var(--border); }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    h2 em { font-style: italic; color: var(--accent); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--ink-muted);
+      font-size: 16px; font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p strong { color: var(--ink); font-weight: 500; }
+    .detail-block {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-block:first-child { border-top: 1px solid var(--border); }
+    .detail-key {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 400;
+      color: var(--ink-faint);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .detail-val { font-size: 15px; font-weight: 400; color: var(--ink); }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--border-med); transform: translateY(-2px); }
+    .project-card.featured {
+      grid-column: span 2;
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 400;
+      color: var(--ink-faint);
+      margin-bottom: 1rem;
+    }
+    .project-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .project-desc {
+      font-size: 14px; font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 400;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 9px;
+      border-radius: 2px;
+    }
+    .tag-wip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8B6914;
+      background: #FDF3DC;
+      padding: 3px 9px;
+      border-radius: 2px;
+    }
+    .project-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .project-link {
+      font-size: 13px; font-weight: 400;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .project-link:hover { background: var(--accent); color: #fff; }
+    .project-visual {
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      height: 170px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+    }
+    .skills-intro p {
+      font-size: 15px; font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-top: 1rem;
+    }
+    .skills-groups { display: flex; flex-direction: column; gap: 2.5rem; }
+    .skill-group-title {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 500;
+      color: var(--ink-faint);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .skill-bars { display: flex; flex-direction: column; gap: 10px; }
+    .skill-row { display: flex; align-items: center; gap: 1rem; }
+    .skill-name { font-size: 14px; font-weight: 400; color: var(--ink); width: 130px; flex-shrink: 0; }
+    .skill-track { flex: 1; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .skill-fill {
+      height: 100%; background: var(--accent);
+      border-radius: 2px; width: 0;
+      transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .skill-pct { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); width: 36px; text-align: right; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-left p { font-size: 15px; font-weight: 300; color: var(--ink-muted); margin-top: 1rem; margin-bottom: 2rem; line-height: 1.65; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 14px; color: var(--ink);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link-icon {
+      width: 32px; height: 32px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-field label { display: block; font-size: 12px; color: var(--ink-muted); margin-bottom: 6px; }
+    .form-field input, .form-field textarea {
+      width: 100%; background: var(--bg);
+      border: 1px solid var(--border-med); border-radius: 4px;
+      padding: 0.65rem 0.9rem;
+      font-family: var(--font-sans); font-size: 14px; font-weight: 300;
+      color: var(--ink); outline: none; transition: border-color 0.2s;
+    }
+    .form-field input:focus, .form-field textarea:focus { border-color: var(--accent); }
+    .form-field textarea { resize: vertical; min-height: 100px; }
+
+    /* ── FOOTER ── */
+    footer { padding: 2.5rem 0; border-top: 1px solid var(--border); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+    .footer-left { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+    .footer-right { font-size: 13px; font-weight: 300; color: var(--ink-faint); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .about-grid, .projects-grid, .contact-grid, .skills-layout { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">ganiyat.bakare</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-eyebrow">Medicine × Data Science</div>
+      <h1>Ganiyat<br>Bakare<br><em>in data.</em></h1>
+      <p class="hero-sub">
+        Medical student at the intersection of clinical training and data science,
+        using technology to solve real healthcare challenges, one dataset at a time.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View my work →</a>
+        <a href="#contact" class="btn btn-secondary">Get in touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">Python</div>
+          <div class="stat-label">Primary language</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">Health</div>
+          <div class="stat-label">Focus area</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">01 · About</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text fade-in">
+          <h2 style="margin-bottom:1.5rem;">Medicine meets<br><em>data.</em></h2>
+          <p>
+            I'm <strong>Ganiyat Adewunmi Bakare</strong>, a medical student combining 
+            clinical training with data science to solve healthcare challenges through 
+            technology.
+          </p>
+          <p>
+            My clinical background gives me a unique lens when approaching health data.
+            I understand what the numbers mean for real patients and real outcomes. 
+            I believe the most powerful insights come when domain expertise meets 
+            analytical rigour.
+          </p>
+          <p>
+            I'm currently building my data science toolkit through hands-on projects, 
+            with a focus on healthcare applications, from medical imaging analysis 
+            to health system innovation.
+          </p>
+        </div>
+        <div class="about-details fade-in">
+          <div class="detail-block">
+            <div class="detail-key">Location</div>
+            <div class="detail-val">Lagos State, Nigeria</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-key">Background</div>
+            <div class="detail-val">Medicine &amp; Surgery (in training)</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-key">Focus</div>
+            <div class="detail-val">Healthcare Data · Medical Imaging · Health Tech</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-key">Currently</div>
+            <div class="detail-val">Completed NIH Chest X-ray EDA. Exploring next project.</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-key">Looking for</div>
+            <div class="detail-val">Collaborations · Health data projects</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">02 · Projects</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="projects-grid">
+
+        <!-- FEATURED: Health4All -->
+        <div class="project-card featured fade-in">
+          <div>
+            <div class="project-index">01 · Group Project · Medichain Innovators</div>
+            <div class="project-title">Health4All: Blockchain-Powered Healthcare Access</div>
+            <p class="project-desc">
+              A collaborative health-tech project exploring how blockchain and data-driven 
+              solutions can expand equitable access to healthcare. Developed end-to-end 
+              from research to presentation, with a full slide deck and demo video.
+            </p>
+            <div class="tags">
+              <span class="tag">Health Tech</span>
+              <span class="tag">Blockchain</span>
+              <span class="tag">Data Analysis</span>
+              <span class="tag">Research</span>
+            </div>
+            <div class="project-links">
+              <a href="https://docs.google.com/presentation/d/1byYF__hX2NxQNPJ_hOBLVBMyN5unVR6X/edit?usp=sharing" class="project-link" target="_blank">View slides →</a>
+              <a href="https://youtu.be/pV-yJs5S8ko" class="project-link" target="_blank">Watch demo →</a>
+              <a href="https://datascienceportfol.io/adewunmi" class="project-link" target="_blank">Full write-up →</a>
+            </div>
+          </div>
+          <div class="project-visual">
+            <!-- Healthcare network SVG -->
+            <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg" fill="none">
+              <!-- central node -->
+              <circle cx="100" cy="70" r="18" fill="#E3EFE9" stroke="#1A6B50" stroke-width="1.5"/>
+              <text x="100" y="67" text-anchor="middle" font-size="8" fill="#1A6B50" font-family="DM Mono">Health</text>
+              <text x="100" y="77" text-anchor="middle" font-size="8" fill="#1A6B50" font-family="DM Mono">4All</text>
+              <!-- outer nodes -->
+              <circle cx="40" cy="35" r="12" fill="#F5F4F0" stroke="#A8A7A3" stroke-width="1"/>
+              <text x="40" y="39" text-anchor="middle" font-size="7" fill="#6B6A66" font-family="DM Mono">Data</text>
+              <circle cx="160" cy="35" r="12" fill="#F5F4F0" stroke="#A8A7A3" stroke-width="1"/>
+              <text x="160" y="39" text-anchor="middle" font-size="7" fill="#6B6A66" font-family="DM Mono">Chain</text>
+              <circle cx="30" cy="105" r="12" fill="#F5F4F0" stroke="#A8A7A3" stroke-width="1"/>
+              <text x="30" y="109" text-anchor="middle" font-size="7" fill="#6B6A66" font-family="DM Mono">Access</text>
+              <circle cx="170" cy="105" r="12" fill="#F5F4F0" stroke="#A8A7A3" stroke-width="1"/>
+              <text x="170" y="109" text-anchor="middle" font-size="7" fill="#6B6A66" font-family="DM Mono">Equity</text>
+              <!-- connectors -->
+              <line x1="52" y1="43" x2="85" y2="57" stroke="#1A6B50" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="148" y1="43" x2="115" y2="57" stroke="#1A6B50" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="42" y1="97" x2="84" y2="80" stroke="#1A6B50" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="158" y1="97" x2="116" y2="80" stroke="#1A6B50" stroke-width="1" stroke-dasharray="3,2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- PROJECT 2: Chest X-ray -->
+        <div class="project-card fade-in" style="grid-column: span 2;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items:center;">
+            <div>
+              <div class="project-index">02 · Solo Project · NIH Dataset</div>
+              <div class="project-title">NIH ChestX-ray14 EDA: Clinical Insights</div>
+              <p class="project-desc">
+                An in-depth exploratory data analysis of the NIH ChestX-ray14 dataset,
+                one of the largest publicly available medical imaging datasets. 
+                Uncovering clinical patterns across disease labels, patient demographics, and 
+                imaging metadata, combining medical training with data science techniques.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">EDA</span>
+                <span class="tag">Medical Imaging</span>
+                <span class="tag">NIH Dataset</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/adewunmii/NIH-ChestXray-EDA" class="project-link" target="_blank">View on GitHub →</a>
+                <a href="https://www.kaggle.com/code/ganiyatadewunmicent/nih-chestx-ray14-eda-clinical-insights" class="project-link" target="_blank">View on Kaggle →</a>
+              </div>
+            </div>
+            <div class="project-visual">
+              <!-- X-ray / bar chart SVG -->
+              <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg" fill="none">
+                <!-- grid lines -->
+                <line x1="30" y1="20" x2="30" y2="105" stroke="#D3D1C7" stroke-width="0.5"/>
+                <line x1="30" y1="105" x2="185" y2="105" stroke="#D3D1C7" stroke-width="0.5"/>
+                <line x1="30" y1="60" x2="185" y2="60" stroke="#EDECEA" stroke-width="0.5"/>
+                <line x1="30" y1="40" x2="185" y2="40" stroke="#EDECEA" stroke-width="0.5"/>
+                <line x1="30" y1="80" x2="185" y2="80" stroke="#EDECEA" stroke-width="0.5"/>
+                <!-- bars -->
+                <rect x="42" y="50" width="22" height="55" fill="#E3EFE9" stroke="#1A6B50" stroke-width="1" rx="2"/>
+                <rect x="75" y="35" width="22" height="70" fill="#1A6B50" opacity="0.7" rx="2"/>
+                <rect x="108" y="65" width="22" height="40" fill="#E3EFE9" stroke="#1A6B50" stroke-width="1" rx="2"/>
+                <rect x="141" y="42" width="22" height="63" fill="#1A6B50" opacity="0.5" rx="2"/>
+                <!-- labels -->
+                <text x="53" y="118" text-anchor="middle" font-size="7" fill="#A8A7A3" font-family="DM Mono">Normal</text>
+                <text x="86" y="118" text-anchor="middle" font-size="7" fill="#A8A7A3" font-family="DM Mono">Pneum.</text>
+                <text x="119" y="118" text-anchor="middle" font-size="7" fill="#A8A7A3" font-family="DM Mono">Other</text>
+                <text x="152" y="118" text-anchor="middle" font-size="7" fill="#A8A7A3" font-family="DM Mono">COVID</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">03 · Skills</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-layout">
+        <div class="skills-intro fade-in">
+          <h2>Tools &amp;<br><em>techniques.</em></h2>
+          <p>
+            A growing toolkit built through coursework, group projects, and 
+            independent study, applied with a healthcare lens. Still learning, 
+            always improving.
+          </p>
+        </div>
+        <div class="skills-groups fade-in">
+
+          <div>
+            <div class="skill-group-title">Programming</div>
+            <div class="skill-bars">
+              <div class="skill-row"><span class="skill-name">Python</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="60"></div></div>
+                <span class="skill-pct">60%</span></div>
+              <div class="skill-row"><span class="skill-name">SQL</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="95"></div></div>
+                <span class="skill-pct">95%</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Data Analysis</div>
+            <div class="skill-bars">
+              <div class="skill-row"><span class="skill-name">Pandas / NumPy</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="100"></div></div>
+                <span class="skill-pct">100%</span></div>
+              <div class="skill-row"><span class="skill-name">Data Cleaning</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="80"></div></div>
+                <span class="skill-pct">80%</span></div>
+              <div class="skill-row"><span class="skill-name">EDA</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="80"></div></div>
+                <span class="skill-pct">80%</span></div>
+              <div class="skill-row"><span class="skill-name">Statistics</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="80"></div></div>
+                <span class="skill-pct">80%</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Visualisation</div>
+            <div class="skill-bars">
+              <div class="skill-row"><span class="skill-name">Matplotlib / Seaborn</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="60"></div></div>
+                <span class="skill-pct">60%</span></div>
+              <div class="skill-row"><span class="skill-name">Tableau / Power BI</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="50"></div></div>
+                <span class="skill-pct">50%</span></div>
+              <div class="skill-row"><span class="skill-name">Excel / Sheets</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="95"></div></div>
+                <span class="skill-pct">95%</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Machine Learning</div>
+            <div class="skill-bars">
+              <div class="skill-row"><span class="skill-name">Scikit-learn</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="30"></div></div>
+                <span class="skill-pct">30%</span></div>
+              <div class="skill-row"><span class="skill-name">Supervised Learning</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="30"></div></div>
+                <span class="skill-pct">30%</span></div>
+              <div class="skill-row"><span class="skill-name">Unsupervised Learning</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="30"></div></div>
+                <span class="skill-pct">30%</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Tools & Workflow</div>
+            <div class="skill-bars">
+              <div class="skill-row"><span class="skill-name">Jupyter Notebooks</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="80"></div></div>
+                <span class="skill-pct">80%</span></div>
+              <div class="skill-row"><span class="skill-name">Git / GitHub</span>
+                <div class="skill-track"><div class="skill-fill" data-pct="30"></div></div>
+                <span class="skill-pct">30%</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">04 · Contact</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-left fade-in">
+          <h2>Let's<br><em>connect.</em></h2>
+          <p>
+            Open to collaborations, health data projects, and conversations 
+            about the intersection of medicine and technology. I'd love to hear from you.
+          </p>
+          <div class="contact-links">
+            <a href="/cdn-cgi/l/email-protection#53343b323d3a2a323b32373624263d3e3a13343e323a3f7d303c3e" class="contact-link">
+              <div class="contact-link-icon">@</div>
+              <span class="__cf_email__" data-cfemail="57303f36393e2e363f3633322022393a3e17303a363e3b7934383a">[email&#160;protected]</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ganiyat-bakare" class="contact-link" target="_blank">
+              <div class="contact-link-icon">in</div>
+              linkedin.com/in/ganiyat-bakare
+            </a>
+            <a href="https://github.com/adewunmii" class="contact-link" target="_blank">
+              <div class="contact-link-icon">gh</div>
+              github.com/adewunmii
+            </a>
+            <a href="https://datascienceportfol.io/adewunmi" class="contact-link" target="_blank">
+              <div class="contact-link-icon">ds</div>
+              datascienceportfol.io/adewunmi
+            </a>
+          </div>
+        </div>
+        <div class="contact-form fade-in">
+          <div class="form-field">
+            <label>Name</label>
+            <input type="text" placeholder="Your name" />
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" />
+          </div>
+          <div class="form-field">
+            <label>Message</label>
+            <textarea placeholder="What's on your mind?"></textarea>
+          </div>
+          <button class="btn btn-primary" style="align-self:flex-start;" onclick="alert('Thanks for your message! To make this functional, connect it to a backend service like Formspree.')">Send message →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-left">© 2026 Ganiyat Adewunmi Bakare</span>
+        <span class="footer-right">Medicine × Data Science · Lagos, Nigeria</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.skill-fill').forEach(bar => {
+      bar.style.width = bar.dataset.pct + '%';
+    });
+  </script>
+</body>
+</html>
